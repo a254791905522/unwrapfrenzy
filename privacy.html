@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c5162c">
+    <title>Privacy Policy — Unwrap Frenzy: Gift Idle</title>
+    <meta name="description" content="Privacy note for Unwrap Frenzy: Gift Idle version 1.0.0. Progress stays on the device. The App Store label says the developer does not collect data from the app.">
+    <style>
+        :root {
+            --red: #c5162c;
+            --red-deep: #8e1020;
+            --green: #1c7a3c;
+            --green-deep: #0d3d22;
+            --gold: #f0b429;
+            --gold-deep: #c8890b;
+            --cream: #fff6ea;
+            --paper: #fffaf3;
+            --ink: #2a140c;
+            --bark: #4a2a18;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--cream);
+            background:
+                radial-gradient(720px 280px at 80% -40px, rgba(240, 180, 41, 0.14), transparent 60%),
+                linear-gradient(180deg, #1a4d30 0%, #102818 30%, #24160f 100%);
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        ::selection { background: var(--gold); color: var(--ink); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--gold);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: 999px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(13, 61, 34, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .nav {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--gold);
+            font-weight: 800;
+            min-width: 0;
+        }
+
+        .brand svg { width: 40px; height: 40px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 750;
+        }
+
+        .nav-links a { color: var(--cream); text-decoration: none; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a[aria-current="page"] { color: var(--gold); }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #ffe08a, var(--gold-deep));
+            color: var(--ink) !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 3px solid var(--ink);
+            box-shadow: 0 4px 0 var(--ink);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .store:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
+
+        .mast {
+            background-color: var(--red);
+            background-image:
+                radial-gradient(circle at 50% 140%, rgba(255, 226, 160, 0.35), transparent 36%),
+                repeating-conic-gradient(from 0deg at 50% 140%, #e42338 0 8deg, #c5162c 8deg 16deg);
+            border-bottom: 8px solid var(--gold);
+            padding: 42px 22px 56px;
+        }
+
+        .mast-inner { max-width: 860px; margin: 0 auto; }
+
+        .eyebrow {
+            color: #ffe7c2;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1, h2 {
+            font-family: "Iowan Old Style", Palatino, Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            line-height: 1.02;
+            color: var(--cream);
+            max-width: 16ch;
+            margin-bottom: 12px;
+        }
+
+        .deck { max-width: 40rem; color: #fff1dc; font-size: 1.06rem; }
+
+        .dated {
+            margin-top: 14px;
+            display: inline-block;
+            background: var(--gold);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.82rem;
+            border-radius: 999px;
+            padding: 6px 12px;
+        }
+
+        main { max-width: 860px; margin: 0 auto; padding: 28px 22px 56px; }
+
+        .ornaments {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ornament {
+            background: rgba(255, 246, 234, 0.08);
+            border: 2px solid rgba(240, 180, 41, 0.55);
+            border-radius: 18px;
+            padding: 14px 10px 12px;
+            text-align: center;
+        }
+
+        .ornament b {
+            display: block;
+            color: var(--gold);
+            font-size: 0.98rem;
+            margin-bottom: 2px;
+        }
+
+        .ornament span {
+            display: block;
+            color: var(--cream);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .jumps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-bottom: 18px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        .jumps a { color: var(--cream); }
+
+        .parcel {
+            background: var(--paper);
+            color: var(--ink);
+            border: 4px solid var(--ink);
+            border-radius: 28px;
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+        }
+
+        .lid {
+            background: var(--green);
+            color: var(--cream);
+            padding: 22px 22px 18px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: center;
+            position: relative;
+        }
+
+        .lid::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 10px;
+            background: linear-gradient(#ffe08a, var(--gold-deep));
+        }
+
+        .lid p { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; }
+
+        .lid svg { width: 72px; height: 48px; }
+
+        .paper {
+            background-color: var(--paper);
+            background-image:
+                repeating-linear-gradient(-18deg, transparent, transparent 16px, rgba(197, 22, 44, 0.045) 16px, rgba(197, 22, 44, 0.045) 18px),
+                repeating-linear-gradient(72deg, transparent, transparent 22px, rgba(28, 122, 60, 0.045) 22px, rgba(28, 122, 60, 0.045) 24px);
+            padding: 8px 8px 12px;
+        }
+
+        .paper section {
+            padding: 20px 18px 8px;
+        }
+
+        .ribbon {
+            display: inline-block;
+            background: var(--green-deep);
+            color: var(--cream);
+            font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 8px;
+        }
+
+        .paper section:nth-child(odd) .ribbon { background: var(--red-deep); }
+
+        h2 {
+            font-size: 1.65rem;
+            line-height: 1.15;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .paper p { color: var(--bark); margin-bottom: 10px; }
+
+        .paper a { color: var(--green-deep); font-weight: 800; }
+
+        .parcel-foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 16px 18px 18px;
+            background: #ffeec8;
+            border-top: 3px solid var(--ink);
+        }
+
+        .back {
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(42, 20, 12, 0.4);
+        }
+
+        .garland {
+            height: 36px;
+            margin-top: 8px;
+            background-color: #102818;
+            background-image:
+                radial-gradient(circle at 10px 16px, #c5162c 5px, transparent 6px),
+                radial-gradient(circle at 34px 12px, #f0b429 5px, transparent 6px),
+                radial-gradient(circle at 58px 16px, #3cba6a 5px, transparent 6px),
+                radial-gradient(circle at 82px 12px, #8ec5ff 5px, transparent 6px),
+                linear-gradient(#1c7a3c, #1c7a3c);
+            background-size: 96px 10px, 96px 10px, 96px 10px, 96px 10px, 100% 4px;
+            background-position: 0 10px, 0 10px, 0 10px, 0 10px, center 18px;
+            background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+        }
+
+        footer {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 16px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(255, 246, 234, 0.75);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        footer a { color: var(--cream); text-decoration: none; font-weight: 800; }
+        footer a:hover { color: var(--gold); }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 720px) {
+            .ornaments { grid-template-columns: 1fr 1fr; }
+            .nav-links .quiet { display: none; }
+            .nav, .mast, main, footer { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.95rem; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav .store { padding: 8px 12px; font-size: 0.82rem; }
+            .lid { grid-template-columns: 1fr; }
+            h1 { overflow-wrap: anywhere; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#c5162c"/>
+                    <path d="M6 50c8 8 16 10 26 10s18-2 26-10v4c-8 6-16 8-26 8s-18-2-26-8z" fill="#fff8ee"/>
+                    <rect x="14" y="30" width="36" height="22" rx="3" fill="#1c7a3c" stroke="#2a140c" stroke-width="2"/>
+                    <rect x="29" y="30" width="6" height="22" fill="#f0b429"/>
+                    <g transform="rotate(-8 32 24)">
+                        <rect x="15" y="18" width="34" height="11" rx="2" fill="#1c7a3c" stroke="#2a140c" stroke-width="2"/>
+                        <rect x="29" y="18" width="6" height="11" fill="#f0b429"/>
+                    </g>
+                    <path d="M32 20c-7-9-16-4-12 2 3 4 9 3 12-2z" fill="#f0b429" stroke="#2a140c" stroke-width="1.3"/>
+                    <path d="M32 20c7-9 16-4 12 2-3 4-9 3-12-2z" fill="#f6d56a" stroke="#2a140c" stroke-width="1.3"/>
+                    <circle cx="32" cy="21" r="3" fill="#ffe08a" stroke="#2a140c" stroke-width="1.2"/>
+                </svg>
+                Unwrap Frenzy
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="index.html#floor">The factory</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="store" href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="mast">
+        <div class="mast-inner">
+            <p class="eyebrow">Privacy note · Gift Idle</p>
+            <h1>A note tied to the ribbon.</h1>
+            <p class="deck">This page is the privacy note for Unwrap Frenzy: Gift Idle and for the introduction beside it. It describes version 1.0.0, the free build whose store text keeps progress on the device and whose privacy label reads “Data Not Collected.”</p>
+            <p class="dated">14 December 2026 · Version 1.0.0</p>
+        </div>
+    </section>
+
+    <main id="content">
+        <div class="ornaments" aria-label="Practices described for version 1.0.0">
+            <div class="ornament"><b>On device</b><span>Floors stay local</span></div>
+            <div class="ornament"><b>No sign-in</b><span>No profile</span></div>
+            <div class="ornament"><b>No shop</b><span>Joy is earned</span></div>
+            <div class="ornament"><b>Label</b><span>Data Not Collected</span></div>
+        </div>
+
+        <nav class="jumps" aria-label="On this page">
+            <a href="#who">Publisher</a>
+            <a href="#save">Save</a>
+            <a href="#shake">Shake</a>
+            <a href="#joy">Joy</a>
+            <a href="#label">Label</a>
+            <a href="#children">Children</a>
+            <a href="#apple">Apple</a>
+            <a href="#site">This site</a>
+            <a href="#delete">Delete</a>
+            <a href="#rights">Requests</a>
+            <a href="#changes">Updates</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <article class="parcel">
+            <header class="lid">
+                <p>Unwrap Frenzy · Factory copy for 1.0.0</p>
+                <svg viewBox="0 0 72 48" aria-hidden="true">
+                    <path d="M36 24c-12-16-28-8-20 4 6 8 16 6 20-4z" fill="#f0b429" stroke="#2a140c" stroke-width="2"/>
+                    <path d="M36 24c12-16 28-8 20 4-6 8-16 6-20-4z" fill="#ffe08a" stroke="#2a140c" stroke-width="2"/>
+                    <circle cx="36" cy="25" r="5" fill="#fff1c4" stroke="#2a140c" stroke-width="2"/>
+                    <rect x="32" y="24" width="8" height="20" fill="#f0b429" stroke="#2a140c" stroke-width="2"/>
+                </svg>
+            </header>
+
+            <div class="paper">
+                <section id="who">
+                    <p class="ribbon">Publisher</p>
+                    <h2>Who wraps this game</h2>
+                    <p>Unwrap Frenzy: Gift Idle is a Christmas simulation about opening presents in Santa’s factory. The copyright line on the App Store listing is LOOWZ Studio. The seller named on that product page is responsible for the listing.</p>
+                    <p>These two pages talk about the game. They publish a studio copyright, a product name, and a link to the store. They leave out a street address, a personal email, and any separate homepage.</p>
+                </section>
+
+                <section id="save">
+                    <p class="ribbon">Save</p>
+                    <h2>What the phone can remember</h2>
+                    <p>The install on your iPhone or iPad can keep the factory where you left it. That local save can include the floor you have reached, the toys written into the collection book, the upgrades already bought with Joy, the gifts still waiting, what the bag is holding, and elf requests that are still open.</p>
+                    <p>Version 1.0.0 starts without an account. The game does not ask for a player name, an email address, a photo, a contact list, or a precise place in the world before the first tear. Joy totals, bag counts, and gifts-left are game state on that device.</p>
+                </section>
+
+                <section id="shake">
+                    <p class="ribbon">Shake</p>
+                    <h2>Movement that fills the Jingle meter</h2>
+                    <p>Jingle Shake reads how you move the iPhone or iPad so the on-screen meter can fill. Rattle the device like a wrapped box, or tap the bell if you want the phone to stay still. A full meter starts Jingle Rush, which doubles Joy from gifts you open. The store text also describes the device rattling in your hands while the bells ring.</p>
+                    <p>That motion is part of playing. The publisher does not take a soundtrack from the room, and tearing paper does not use the microphone. Version 1.0.0 is not described as uploading a log of how you tilted the phone.</p>
+                </section>
+
+                <section id="joy">
+                    <p class="ribbon">Joy</p>
+                    <h2>Elves, the grinder, and the upgrade list</h2>
+                    <p>Toys go into the bag and then through the grinder, which turns them into Joy. Joy pays for more than 30 upgrades on five branches: Hands, Bag, Machine, Elves, and Magic. Hiring elves means they can open gifts for you. Those spends happen inside the factory, with Joy the game awarded on the device.</p>
+                    <p>They are not a charge to a card and they are not an account reward. This version has no shop.</p>
+                </section>
+
+                <section id="label">
+                    <p class="ribbon">Label</p>
+                    <h2>What the store label says</h2>
+                    <p>The App Store privacy section for Unwrap Frenzy states that the developer does not collect data from the app. Apple presents that statement as the developer’s indication and notes that Apple has not verified it. The feature text beside it says the game has no ads, no in-app purchases, and no account, and that progress is saved on the device.</p>
+                    <p>This note follows those statements for version 1.0.0. It names no advertising network, no analytics company, and no game server, because this version is not described as using one. A later build that adds any of those will need a replacement page. Until then, the privacy label on the build you installed is the label to trust if the two ever disagree, and this page should be brought back in line.</p>
+                </section>
+
+                <section id="children">
+                    <p class="ribbon">Children</p>
+                    <h2>Players who are still small</h2>
+                    <p>Apple rates Unwrap Frenzy 4+. A child can open gifts without typing a name, a birthday, a school, or a parent’s email. This version has no ads and no purchases for a child to tap through.</p>
+                    <p>A parent who wants the game gone can delete the app. Screen Time and Family Sharing are Apple’s controls for that choice, and they stay under Apple’s terms.</p>
+                </section>
+
+                <section id="apple">
+                    <p class="ribbon">Apple</p>
+                    <h2>Download, backup, and the store</h2>
+                    <p>Installing, updating, and restoring Unwrap Frenzy happen through the App Store. The listing is free, and this version has no in-app purchases, so the publisher is not handed a payment card for a shop inside the game. Questions about an Apple ID, a receipt, or a refund go to Apple.</p>
+                    <p>If you back the device up with Apple, Apple may include the app’s local save in that backup. The backup is Apple’s, under Apple’s privacy policy. The publisher does not read it and does not keep a second copy of your floors. Apple may process the download and any backup in Apple’s own systems, including outside your country.</p>
+                </section>
+
+                <section id="site">
+                    <p class="ribbon">This site</p>
+                    <h2>The introduction and this note</h2>
+                    <p>The two public pages are static files. There is no message form, no comment box, and no script that uploads a floor, a collection book, a Joy total, or a shake. Opening them does not submit a game.</p>
+                    <p>The host that delivers the files may keep an ordinary connection log of the request, the way web servers often do. The game does not post your workshop to this website. The app’s store text is in English. This note is in English.</p>
+                </section>
+
+                <section id="delete">
+                    <p class="ribbon">Delete</p>
+                    <h2>Taking the save off the shelf</h2>
+                    <p>Delete Unwrap Frenzy on the iPhone or iPad when you want that install gone. The system removes the app’s local container in the ordinary way, including floors, Joy, upgrades, the collection book, the bag, and any gift you were mid-tear on.</p>
+                    <p>There is no publisher account to close and no separate cloud save described for this version. Deleting the app leaves an Apple backup and the App Store’s own records where they are. Apple is the place to ask about those.</p>
+                </section>
+
+                <section id="rights">
+                    <p class="ribbon">Requests</p>
+                    <h2>If a privacy law gives you a request</h2>
+                    <p>Access, correction, and deletion rights apply to personal data a publisher actually holds. Version 1.0.0 is described as keeping the factory on the device and as collecting no data for the publisher to look up, export, or correct from a server.</p>
+                    <p>Where a law such as the GDPR applies, it applies to personal data a controller has. A message about this game cannot erase an Apple device backup. This page does not invent a legal basis for advertising or analytics, because this version is not described as running either. If a future build adds a pipeline, the new note will say why.</p>
+                </section>
+
+                <section id="changes">
+                    <p class="ribbon">Updates</p>
+                    <h2>When the wrapping changes</h2>
+                    <p>The date on the red banner belongs to this text. If a later version starts collecting data, showing ads, opening accounts, or selling anything, this page will be replaced and the date will move with it. Read the App Store privacy label for the build on your device if you want the statement attached to that exact version.</p>
+                </section>
+
+                <section id="contact">
+                    <p class="ribbon">Contact</p>
+                    <h2>Writing to the workshop</h2>
+                    <p>Questions about this note can go through the support route on the App Store product page: <a href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4">Unwrap Frenzy: Gift Idle</a>. Leave out any Apple ID password. The game does not have an account password to reset.</p>
+                </section>
+            </div>
+
+            <div class="parcel-foot">
+                <a class="back" href="index.html">Back to the factory</a>
+                <a class="store" href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </div>
+        </article>
+    </main>
+
+    <div class="garland" aria-hidden="true"></div>
+    <footer>
+        <span>Unwrap Frenzy: Gift Idle</span>
+        <span>© LOOWZ Studio</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>

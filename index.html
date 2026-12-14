@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c5162c">
+    <meta name="apple-itunes-app" content="app-id=6844488725">
+    <title>Unwrap Frenzy: Gift Idle — Open every box in the factory</title>
+    <meta name="description" content="Unwrap Frenzy: Gift Idle is a Christmas unboxing simulation. Tear the paper, bag the toys, grind them into Joy, and climb five floors of Santa's factory. Free on iPhone and iPad.">
+    <style>
+        :root {
+            --red: #c5162c;
+            --red-deep: #8e1020;
+            --green: #1c7a3c;
+            --green-deep: #0d3d22;
+            --pine: #123524;
+            --gold: #f0b429;
+            --gold-deep: #c8890b;
+            --cream: #fff6ea;
+            --paper: #fffaf3;
+            --ink: #2a140c;
+            --bark: #4a2a18;
+            --wood: #c48a52;
+            --line: rgba(42, 20, 12, 0.14);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--cream);
+            background:
+                radial-gradient(880px 380px at 50% -120px, rgba(240, 180, 41, 0.16), transparent 62%),
+                linear-gradient(180deg, #1a4d30 0%, #102818 34%, #24160f 100%);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        ::selection { background: var(--gold); color: var(--ink); }
+
+        a { color: var(--gold); }
+
+        img, svg { display: block; max-width: 100%; }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--gold);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: 999px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(13, 61, 34, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            min-width: 0;
+        }
+
+        .brand svg { width: 40px; height: 40px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 750;
+        }
+
+        .nav-links a { color: var(--cream); text-decoration: none; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #ffe08a, var(--gold-deep));
+            color: var(--ink) !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 3px solid var(--ink);
+            box-shadow: 0 4px 0 var(--ink);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .store:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
+        .store:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+        .store.solid {
+            background: linear-gradient(180deg, #ef3b4c, var(--red-deep));
+            color: var(--cream) !important;
+        }
+
+        .mast {
+            background-color: var(--red);
+            background-image:
+                radial-gradient(circle at 50% 130%, rgba(255, 226, 160, 0.42), transparent 34%),
+                repeating-conic-gradient(from 0deg at 50% 130%, #e42338 0 8deg, #c5162c 8deg 16deg);
+            border-bottom: 8px solid var(--gold);
+            text-align: center;
+            padding: 54px 22px 92px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(42, 20, 12, 0.28);
+            border: 2px solid rgba(255, 246, 234, 0.55);
+            color: var(--cream);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 6px 12px;
+            margin-bottom: 16px;
+        }
+
+        h1, h2, h3 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 700; letter-spacing: -0.02em; }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 5rem);
+            line-height: 0.96;
+            color: var(--cream);
+            text-shadow: 0 3px 0 rgba(92, 12, 22, 0.35);
+            max-width: 16ch;
+            margin: 0 auto 16px;
+        }
+
+        .lede {
+            max-width: 38rem;
+            margin: 0 auto 22px;
+            font-size: 1.12rem;
+            color: #fff1dc;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .hero-actions .store { padding: 14px 20px; font-size: 1.02rem; }
+
+        .text-link {
+            color: var(--cream);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(255, 246, 234, 0.7);
+            padding-bottom: 2px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+        .pill {
+            background: rgba(42, 20, 12, 0.28);
+            border: 2px solid rgba(255, 246, 234, 0.28);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 0 22px 72px; }
+
+        .room {
+            margin-top: -64px;
+        }
+
+        .frame {
+            background: #6b4124;
+            border: 4px solid var(--ink);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 16px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        .frame svg { width: 100%; height: auto; }
+
+        .caption {
+            margin-top: 10px;
+            text-align: center;
+            color: rgba(255, 246, 234, 0.78);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        section { margin-top: 72px; }
+
+        .section-head { max-width: 40rem; margin-bottom: 20px; }
+
+        h2 {
+            font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+            line-height: 1.05;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .section-head p { color: var(--cream); font-size: 1.05rem; }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .step, .tag, .fact, .branch {
+            min-width: 0;
+        }
+
+        .step {
+            background: var(--cream);
+            color: var(--ink);
+            border-radius: 18px;
+            border: 3px solid var(--ink);
+            padding: 14px 14px 16px;
+            position: relative;
+        }
+
+        .step b {
+            display: block;
+            font-family: "Iowan Old Style", Palatino, Georgia, serif;
+            font-size: 1.25rem;
+            margin: 8px 0 4px;
+        }
+
+        .step p { color: var(--bark); font-size: 0.92rem; }
+
+        .num {
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--red);
+            color: var(--cream);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .shake {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 16px;
+            align-items: center;
+            background: var(--cream);
+            color: var(--ink);
+            border: 4px solid var(--ink);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .shake-copy { padding: 28px 26px; }
+
+        .shake-copy h2 { color: var(--red-deep); }
+
+        .shake-copy p { color: var(--bark); font-size: 1.05rem; margin-bottom: 12px; }
+
+        .shake-copy p:last-child { margin-bottom: 0; }
+
+        .bell-panel {
+            background:
+                radial-gradient(circle at 50% 40%, #fff1c4, transparent 46%),
+                linear-gradient(180deg, #157a38, #0d3d22);
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            padding: 24px 12px;
+        }
+
+        .bell-swing { transform-origin: 80px 18px; animation: swing 2.8s ease-in-out infinite; }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-7deg); }
+            50% { transform: rotate(7deg); }
+        }
+
+        .branches {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .branch {
+            background: var(--paper);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 22px 22px 16px 16px;
+            padding: 16px 14px 18px;
+            position: relative;
+        }
+
+        .branch::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -10px;
+            width: 18px;
+            height: 18px;
+            margin-left: -9px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--ink);
+        }
+
+        .branch svg { width: 48px; height: 48px; margin-bottom: 8px; }
+
+        .branch h3 { font-size: 1.35rem; margin-bottom: 4px; }
+
+        .branch p { color: var(--bark); font-size: 0.92rem; }
+
+        .note {
+            margin-top: 14px;
+            color: rgba(255, 246, 234, 0.86);
+            font-weight: 700;
+        }
+
+        .mosaic {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .tag {
+            background: var(--cream);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 8px 20px 20px 20px;
+            padding: 16px 16px 18px;
+            position: relative;
+        }
+
+        .tag::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 3px solid var(--ink);
+            box-shadow: inset 0 0 0 3px var(--gold);
+        }
+
+        .tag.wide { grid-column: span 1; }
+
+        .tag.span2 { grid-column: span 2; }
+
+        .tag h3 { font-size: 1.35rem; margin: 0 36px 6px 0; }
+
+        .tag p { color: var(--bark); }
+
+        .tag.green { background: #e7f6ea; }
+        .tag.gold { background: #fff3cc; }
+        .tag.red { background: #ffe4e4; }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .fact {
+            background: rgba(255, 246, 234, 0.08);
+            border: 2px solid rgba(240, 180, 41, 0.45);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        .fact dt {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 3px;
+        }
+
+        .fact dd { color: var(--cream); font-weight: 750; }
+
+        .fine {
+            margin-top: 16px;
+            max-width: 44rem;
+            color: rgba(255, 246, 234, 0.86);
+        }
+
+        .fine a { font-weight: 800; }
+
+        .close {
+            margin-top: 72px;
+            background: var(--red);
+            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 12px, transparent 12px 24px);
+            border: 4px solid var(--ink);
+            border-radius: 28px;
+            padding: 28px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .close h2 { color: var(--cream); margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+        .close p { color: #ffe7c8; max-width: 36rem; }
+
+        .garland {
+            height: 36px;
+            margin-top: 28px;
+            background-color: #102818;
+            background-image:
+                radial-gradient(circle at 10px 16px, #c5162c 5px, transparent 6px),
+                radial-gradient(circle at 34px 12px, #f0b429 5px, transparent 6px),
+                radial-gradient(circle at 58px 16px, #3cba6a 5px, transparent 6px),
+                radial-gradient(circle at 82px 12px, #8ec5ff 5px, transparent 6px),
+                linear-gradient(#1c7a3c, #1c7a3c);
+            background-size: 96px 10px, 96px 10px, 96px 10px, 96px 10px, 100% 4px;
+            background-position: 0 10px, 0 10px, 0 10px, 0 10px, center 18px;
+            background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(255, 246, 234, 0.75);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        footer a { color: var(--cream); text-decoration: none; font-weight: 800; }
+        footer a:hover { color: var(--gold); }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 980px) {
+            .steps, .branches { grid-template-columns: repeat(2, 1fr); }
+            .branches .branch:last-child { grid-column: 1 / -1; }
+            .shake, .mosaic { grid-template-columns: 1fr; }
+            .tag.span2 { grid-column: auto; }
+            .facts { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links .quiet { display: none; }
+            .steps, .branches, .facts { grid-template-columns: 1fr; }
+            .branches .branch:last-child { grid-column: auto; }
+            .close { flex-direction: column; align-items: flex-start; }
+            .mast { padding: 36px 16px 78px; }
+            .nav, main, footer { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.95rem; gap: 8px; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav .store { padding: 8px 12px; font-size: 0.82rem; }
+            h1 { font-size: 2.35rem; }
+            .shake-copy { padding: 20px 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .bell-swing { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#c5162c"/>
+                    <path d="M6 50c8 8 16 10 26 10s18-2 26-10v4c-8 6-16 8-26 8s-18-2-26-8z" fill="#fff8ee"/>
+                    <rect x="14" y="30" width="36" height="22" rx="3" fill="#1c7a3c" stroke="#2a140c" stroke-width="2"/>
+                    <rect x="29" y="30" width="6" height="22" fill="#f0b429"/>
+                    <g transform="rotate(-8 32 24)">
+                        <rect x="15" y="18" width="34" height="11" rx="2" fill="#1c7a3c" stroke="#2a140c" stroke-width="2"/>
+                        <rect x="29" y="18" width="6" height="11" fill="#f0b429"/>
+                    </g>
+                    <path d="M32 20c-7-9-16-4-12 2 3 4 9 3 12-2z" fill="#f0b429" stroke="#2a140c" stroke-width="1.3"/>
+                    <path d="M32 20c7-9 16-4 12 2-3 4-9 3-12-2z" fill="#f6d56a" stroke="#2a140c" stroke-width="1.3"/>
+                    <circle cx="32" cy="21" r="3" fill="#ffe08a" stroke="#2a140c" stroke-width="1.2"/>
+                </svg>
+                Unwrap Frenzy
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#floor">Floors</a>
+                <a class="quiet" href="#shake">Jingle</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="store" href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="mast">
+        <p class="eyebrow">Christmas unboxing tycoon</p>
+        <h1>Open every box in the factory.</h1>
+        <p class="lede">Santa’s workshop is buried in wrapping. Tear the paper, drop the toy in your bag, and feed the grinder. Toys become Joy. Joy buys the next pair of hands, a deeper bag, a louder machine, a crew of elves, and a little magic.</p>
+        <div class="hero-actions">
+            <a class="store solid" href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            <a class="text-link" href="privacy.html">Privacy</a>
+        </div>
+        <div class="pills">
+            <span class="pill">Free</span>
+            <span class="pill">Simulation</span>
+            <span class="pill">Ages 4+</span>
+            <span class="pill">English</span>
+            <span class="pill">iPhone &amp; iPad</span>
+            <span class="pill">Saved on device</span>
+        </div>
+    </section>
+
+    <main id="content">
+        <figure class="room">
+            <div class="frame">
+                <svg viewBox="0 0 920 400" role="img" aria-label="A wood workshop with a pyramid of gifts on a red carpet, a Jingle meter, an Open button, and a bag counter.">
+                    <rect width="920" height="400" fill="#c48a52"/>
+                    <rect width="920" height="56" fill="#6e4426"/>
+                    <g stroke="#a8743e" stroke-width="3" opacity="0.7">
+                        <line x1="70" y1="56" x2="70" y2="400"/>
+                        <line x1="150" y1="56" x2="150" y2="400"/>
+                        <line x1="230" y1="56" x2="230" y2="400"/>
+                        <line x1="310" y1="56" x2="310" y2="400"/>
+                        <line x1="610" y1="56" x2="610" y2="400"/>
+                        <line x1="690" y1="56" x2="690" y2="400"/>
+                        <line x1="770" y1="56" x2="770" y2="400"/>
+                        <line x1="850" y1="56" x2="850" y2="400"/>
+                    </g>
+                    <path d="M24 70 Q 230 96 460 72 T 896 76" fill="none" stroke="#1c7a3c" stroke-width="7" stroke-linecap="round"/>
+                    <g>
+                        <circle cx="70" cy="78" r="7" fill="#c5162c"/>
+                        <circle cx="150" cy="88" r="7" fill="#f0b429"/>
+                        <circle cx="240" cy="82" r="7" fill="#7eb6ff"/>
+                        <circle cx="330" cy="90" r="7" fill="#c5162c"/>
+                        <circle cx="460" cy="74" r="8" fill="#f0b429"/>
+                        <circle cx="580" cy="86" r="7" fill="#7eb6ff"/>
+                        <circle cx="680" cy="80" r="7" fill="#c5162c"/>
+                        <circle cx="780" cy="88" r="7" fill="#f0b429"/>
+                        <circle cx="860" cy="78" r="7" fill="#7eb6ff"/>
+                    </g>
+                    <polygon points="390,400 530,400 575,188 345,188" fill="#c5162c"/>
+                    <polygon points="430,400 490,400 505,188 415,188" fill="#9e1224"/>
+                    <g stroke="#2a140c" stroke-width="2">
+                        <rect x="418" y="168" width="84" height="52" rx="4" fill="#2f6fbe"/>
+                        <rect x="452" y="168" width="12" height="52" fill="#f0b429"/>
+                        <rect x="392" y="206" width="70" height="48" rx="4" fill="#1c7a3c"/>
+                        <rect x="420" y="206" width="12" height="48" fill="#f0b429"/>
+                        <rect x="458" y="214" width="78" height="50" rx="4" fill="#c5162c"/>
+                        <rect x="490" y="214" width="12" height="50" fill="#f0b429"/>
+                        <rect x="368" y="250" width="86" height="58" rx="4" fill="#7b3fa0"/>
+                        <rect x="404" y="250" width="14" height="58" fill="#f0b429"/>
+                        <rect x="448" y="258" width="96" height="62" rx="4" fill="#e07a2f"/>
+                        <rect x="488" y="258" width="14" height="62" fill="#fff1c2"/>
+                        <rect x="400" y="308" width="120" height="70" rx="5" fill="#1c7a3c"/>
+                        <rect x="450" y="308" width="16" height="70" fill="#f0b429"/>
+                    </g>
+                    <g>
+                        <rect x="24" y="112" width="132" height="52" rx="12" fill="#8e1020" stroke="#f0b429" stroke-width="3"/>
+                        <text x="48" y="148" fill="#fff6ea" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="26" font-weight="800">JOY</text>
+                    </g>
+                    <g>
+                        <rect x="24" y="176" width="188" height="72" rx="12" fill="#0d3d22" stroke="#f0b429" stroke-width="3"/>
+                        <text x="40" y="208" fill="#f0b429" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="22" font-weight="800">ATTIC</text>
+                        <text x="40" y="232" fill="#fff6ea" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="16" font-weight="700">Floor 1 of 5</text>
+                    </g>
+                    <g>
+                        <rect x="668" y="112" width="228" height="58" rx="12" fill="#0d3d22" stroke="#f0b429" stroke-width="3"/>
+                        <text x="688" y="136" fill="#f0b429" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="18" font-weight="800">GIFTS LEFT</text>
+                        <rect x="688" y="148" width="188" height="12" rx="6" fill="#2a140c"/>
+                        <rect x="688" y="148" width="140" height="12" rx="6" fill="#c5162c"/>
+                    </g>
+                    <g>
+                        <circle cx="430" cy="30" r="18" fill="#8e1020" stroke="#f0b429" stroke-width="3"/>
+                        <text x="458" y="38" fill="#ffe08a" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="24" font-weight="800">JINGLE</text>
+                    </g>
+                    <g>
+                        <circle cx="118" cy="318" r="46" fill="none" stroke="#fff6ea" stroke-width="8" opacity="0.85"/>
+                        <circle cx="118" cy="318" r="22" fill="#c5162c" stroke="#2a140c" stroke-width="3"/>
+                    </g>
+                    <g>
+                        <circle cx="800" cy="250" r="54" fill="#c5162c" stroke="#f0b429" stroke-width="6"/>
+                        <rect x="792" y="230" width="16" height="28" rx="4" fill="#f0b429" stroke="#2a140c" stroke-width="2"/>
+                        <circle cx="800" cy="234" r="6" fill="#ffe08a" stroke="#2a140c" stroke-width="2"/>
+                        <text x="770" y="282" fill="#fff6ea" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="22" font-weight="800">OPEN</text>
+                    </g>
+                    <g>
+                        <rect x="700" y="324" width="190" height="52" rx="10" fill="#0d3d22" stroke="#f0b429" stroke-width="3"/>
+                        <text x="762" y="360" fill="#fff6ea" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="24" font-weight="800">BAG</text>
+                    </g>
+                </svg>
+            </div>
+            <figcaption class="caption">Floor one is the Attic. Five floors, then the final surprise.</figcaption>
+        </figure>
+
+        <section id="floor">
+            <div class="section-head">
+                <h2>How a floor runs.</h2>
+                <p>You unwrap in first person. A joystick walks you in, red gloves meet the paper, and the pile in the middle of the room is the job.</p>
+            </div>
+            <div class="steps">
+                <article class="step">
+                    <span class="num">1</span>
+                    <b>Walk in</b>
+                    <p>Joystick and look controls, made for iPhone and iPad. The Attic is floor one of five.</p>
+                </article>
+                <article class="step">
+                    <span class="num">2</span>
+                    <b>Tear</b>
+                    <p>Tap until the wrapping gives. The workshop even says it: tap, tap, tap, tear the paper.</p>
+                </article>
+                <article class="step">
+                    <span class="num">3</span>
+                    <b>Bag it</b>
+                    <p>Toys drop into the bag. The meter shows how much room is left before you need the machine.</p>
+                </article>
+                <article class="step">
+                    <span class="num">4</span>
+                    <b>Grind</b>
+                    <p>Feed the grinder. Toys go in. Joy comes out, and Joy is what the factory spends.</p>
+                </article>
+                <article class="step">
+                    <span class="num">5</span>
+                    <b>Climb</b>
+                    <p>Clear the room and take the next floor. Elf requests keep a list while you work.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="shake">
+            <div class="shake">
+                <div class="shake-copy">
+                    <p class="eyebrow" style="color: var(--red-deep); border-color: rgba(142, 16, 32, 0.35); background: rgba(197, 22, 44, 0.08);">Only in Unwrap Frenzy</p>
+                    <h2>Shake it like a present.</h2>
+                    <p>Jingle Shake uses the real iPhone or iPad. Rattle it the way you would a wrapped box. The sleigh bells ring, the device answers in your hands, and the Jingle meter fills.</p>
+                    <p>When the meter is full, Jingle Rush doubles the Joy from every gift you open. If you would rather keep the phone still, tap the bell instead.</p>
+                </div>
+                <div class="bell-panel" aria-hidden="true">
+                    <svg class="bell-swing" width="160" height="180" viewBox="0 0 160 180">
+                        <rect x="74" y="0" width="12" height="28" rx="4" fill="#f0b429"/>
+                        <path d="M80 28c-36 8-48 48-48 78h96c0-30-12-70-48-78z" fill="#f0b429" stroke="#2a140c" stroke-width="4"/>
+                        <rect x="28" y="104" width="104" height="16" rx="8" fill="#ffe08a" stroke="#2a140c" stroke-width="4"/>
+                        <circle cx="80" cy="142" r="14" fill="#c5162c" stroke="#2a140c" stroke-width="4"/>
+                        <path d="M80 36c-8 16-8 36 0 52" fill="none" stroke="#fff6ea" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="upgrades">
+            <div class="section-head">
+                <h2>Five ways to spend Joy.</h2>
+                <p>More than 30 upgrades sit on five branches. Elves can keep opening gifts while your own hands stay on the pile in front of you.</p>
+            </div>
+            <div class="branches">
+                <article class="branch">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#ffe4e4"/>
+                        <path d="M14 30c2-8 8-12 10-12s8 4 10 12" fill="#fff6ea" stroke="#2a140c" stroke-width="2"/>
+                        <path d="M16 22c2 6 6 8 8 8s6-2 8-8" fill="none" stroke="#c5162c" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Hands</h3>
+                    <p>The branch for the unwrapping you still do yourself.</p>
+                </article>
+                <article class="branch">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#e7f6ea"/>
+                        <rect x="12" y="18" width="24" height="18" rx="3" fill="#1c7a3c" stroke="#2a140c" stroke-width="2"/>
+                        <path d="M16 18c0-6 16-6 16 0" fill="none" stroke="#2a140c" stroke-width="2"/>
+                    </svg>
+                    <h3>Bag</h3>
+                    <p>How much the bag can hold before the next trip to the grinder.</p>
+                </article>
+                <article class="branch">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#fff3cc"/>
+                        <rect x="10" y="22" width="28" height="14" rx="3" fill="#6b4124" stroke="#2a140c" stroke-width="2"/>
+                        <circle cx="24" cy="18" r="6" fill="#c5162c" stroke="#2a140c" stroke-width="2"/>
+                    </svg>
+                    <h3>Machine</h3>
+                    <p>The grinder that turns a bag of toys into Joy.</p>
+                </article>
+                <article class="branch">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#e7f6ea"/>
+                        <path d="M24 10l8 10H16z" fill="#c5162c" stroke="#2a140c" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="20" y="20" width="8" height="6" fill="#fff6ea" stroke="#2a140c" stroke-width="2"/>
+                        <circle cx="24" cy="32" r="6" fill="#f0b429" stroke="#2a140c" stroke-width="2"/>
+                    </svg>
+                    <h3>Elves</h3>
+                    <p>Hire them, and they open gifts for you.</p>
+                </article>
+                <article class="branch">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#fff3cc"/>
+                        <path d="M24 8l3 10h10l-8 6 3 10-8-6-8 6 3-10-8-6h10z" fill="#f0b429" stroke="#2a140c" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Magic</h3>
+                    <p>The fifth branch on the upgrade list.</p>
+                </article>
+            </div>
+            <p class="note">Elf requests show up on the Attic wall: buy upgrades, open gifts by hand, grind a batch in one go.</p>
+        </section>
+
+        <section id="book">
+            <div class="section-head">
+                <h2>The pile keeps surprises.</h2>
+                <p>A floor is more than plain paper. The store listing names the extras that show up while the gifts-left counter ticks down.</p>
+            </div>
+            <div class="mosaic">
+                <article class="tag span2 gold">
+                    <h3>Combos and snowstorms</h3>
+                    <p>Chain your opens. Weather can roll through the workshop while you are still tearing.</p>
+                </article>
+                <article class="tag">
+                    <h3>Golden toys</h3>
+                    <p>Bright finds in among the ordinary wrapping.</p>
+                </article>
+                <article class="tag red">
+                    <h3>A Giant Gift</h3>
+                    <p>One box that dwarfs the rest of the pile.</p>
+                </article>
+                <article class="tag green">
+                    <h3>Locked chests</h3>
+                    <p>Some presents stay shut until you deal with the lock.</p>
+                </article>
+                <article class="tag">
+                    <h3>Runaway presents</h3>
+                    <p>A few boxes would rather not be opened.</p>
+                </article>
+                <article class="tag span2">
+                    <h3>The collection book</h3>
+                    <p>Every toy you pull out of the paper has a page. Fill the book while you climb.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="device">
+            <div class="section-head">
+                <h2>Free, in English, on the device.</h2>
+                <p>Version 1.0.0 is a free simulation for iPhone and iPad. Progress stays on the device you play on.</p>
+            </div>
+            <dl class="facts">
+                <div class="fact"><dt>Price</dt><dd>Free</dd></div>
+                <div class="fact"><dt>Category</dt><dd>Simulation</dd></div>
+                <div class="fact"><dt>Age</dt><dd>4+</dd></div>
+                <div class="fact"><dt>Language</dt><dd>English</dd></div>
+                <div class="fact"><dt>Version</dt><dd>1.0.0</dd></div>
+                <div class="fact"><dt>Size</dt><dd>About 146.6 MB</dd></div>
+                <div class="fact"><dt>Requires</dt><dd>iOS 15 or later</dd></div>
+                <div class="fact"><dt>Save</dt><dd>On this device</dd></div>
+            </dl>
+            <p class="fine">No ads, no in-app purchases, and no account. The App Store privacy label for this version says the developer does not collect data from the app. The same compatibility block also lists iPod touch, Mac with Apple silicon, and Apple Vision. Details live on the <a href="privacy.html">privacy note</a>.</p>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>The next gift is already on the pile.</h2>
+                <p>Tear the paper, fill the bag, and send the toys through the grinder. Five floors start in the Attic.</p>
+            </div>
+            <a class="store" href="https://apps.apple.com/us/app/unwrap-frenzy-gift-idle/id6844488725?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <div class="garland" aria-hidden="true"></div>
+    <footer>
+        <span>Unwrap Frenzy: Gift Idle</span>
+        <span>© LOOWZ Studio</span>
+        <a href="privacy.html">Privacy</a>
+    </footer>
+</body>
+</html>
